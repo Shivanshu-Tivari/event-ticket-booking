@@ -4,7 +4,10 @@ from sqlalchemy.orm import Session
 from app.models import User
 from app.schemas import UserCreate
 from app.security import hash_password
-from fastapi import HTTPException, status
+
+
+class EmailAlreadyRegisteredError(Exception):
+    pass
 
 
 def register_user(db: Session, user_data: UserCreate) -> User:
@@ -13,10 +16,7 @@ def register_user(db: Session, user_data: UserCreate) -> User:
     ).first()
 
     if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Email already registered"
-        )
+        raise EmailAlreadyRegisteredError
 
     password_hash = hash_password(user_data.password)
 
