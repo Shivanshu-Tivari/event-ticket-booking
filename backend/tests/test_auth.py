@@ -41,3 +41,30 @@ def test_register_with_duplicate_email_returns_409(client):
 
     assert second_response.status_code == 409
     assert second_response.json()["detail"] == "Email already registered"
+    
+    
+def test_register_with_invalid_email_returns_422(client):
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "invalid-email",
+            "password": "secret123"
+        }
+    )
+
+    assert response.status_code == 422
+
+
+def test_register_with_short_password_returns_422(client):
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "asha@example.com",
+            "password": "123"
+        }
+    )
+
+    assert response.status_code == 422
+
