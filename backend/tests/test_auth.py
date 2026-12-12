@@ -115,3 +115,37 @@ def test_login_returns_jwt_token(client):
 
     assert "access_token" in body
     assert body["token_type"] == "bearer"
+
+def test_login_with_wrong_password_returns_401(client):
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "asha@example.com",
+            "password": "secret123"
+        }
+    )
+
+    response = client.post(
+        "/api/auth/login",
+        data={
+            "username": "asha@example.com",
+            "password": "wrongpassword"
+        }
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid email or password"
+
+
+def test_login_with_unknown_email_returns_401(client):
+    response = client.post(
+        "/api/auth/login",
+        data={
+            "username": "unknown@example.com",
+            "password": "secret123"
+        }
+    )
+
+    assert response.status_code == 401
+    assert response.json()["detail"] == "Invalid email or password"
