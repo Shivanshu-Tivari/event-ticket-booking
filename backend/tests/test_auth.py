@@ -154,3 +154,34 @@ def test_protected_route_without_token_returns_401(client):
     response = client.get("/api/auth/me")
 
     assert response.status_code == 401
+    
+def test_admin_route_with_normal_user_returns_403(client):
+    # Register a normal user.
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "asha@example.com",
+            "password": "secret123"
+        }
+    )
+
+    # Login to obtain a JWT token.
+    login_response = client.post(
+        "/api/auth/login",
+        data={
+            "username": "asha@example.com",
+            "password": "secret123"
+        }
+    )
+
+    token = login_response.json()["access_token"]
+
+    # Access the admin-only endpoint.
+    response = client.get(
+        "/api/admin/dashboard",
+        headers={"Authorization": f"Bearer {token}"}
+    )
+
+    assert response.status_code == 403
+    assert response.json()["detail"] == "Admin access required"
