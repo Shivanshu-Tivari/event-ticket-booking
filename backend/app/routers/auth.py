@@ -1,14 +1,13 @@
-from fastapi.security import OAuth2PasswordRequestForm
 
-from app.schemas import TokenResponse
-from app.services.auth_service import login_user
 from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.schemas import UserCreate, UserResponse
+from app.schemas import UserCreate, UserResponse, TokenResponse
 from app.services.auth_service import (
     register_user,
+    login_user,
     EmailAlreadyRegisteredError
 )
 
@@ -32,6 +31,7 @@ def register(user_data: UserCreate, db: Session = Depends(get_db)):
             status_code=status.HTTP_409_CONFLICT,
             detail="Email already registered"
         )
+
 
 @router.post("/login", response_model=TokenResponse)
 def login(

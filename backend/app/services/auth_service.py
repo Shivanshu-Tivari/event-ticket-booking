@@ -1,10 +1,13 @@
-from app.security import verify_password, create_access_token
-from sqlalchemy.orm import Session
 
+from sqlalchemy.orm import Session
 
 from app.models import User
 from app.schemas import UserCreate
-from app.security import hash_password
+from app.security import (
+    hash_password,
+    verify_password,
+    create_access_token
+)
 
 
 class EmailAlreadyRegisteredError(Exception):
@@ -33,6 +36,7 @@ def register_user(db: Session, user_data: UserCreate) -> User:
 
     return user
 
+
 def login_user(db: Session, email: str, password: str) -> str | None:
     user = db.query(User).filter(
         User.email == email
@@ -44,8 +48,4 @@ def login_user(db: Session, email: str, password: str) -> str | None:
     if not verify_password(password, user.password_hash):
         return None
 
-    access_token = create_access_token(
-        data={"sub": user.email}
-    )
-
-    return access_token
+    return create_access_token(data={"sub": user.email})
