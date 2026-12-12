@@ -88,3 +88,30 @@ def test_password_is_stored_as_hash(client, test_db):
         assert user.password_hash.startswith("$2")
     finally:
         db.close()
+
+def test_login_returns_jwt_token(client):
+    # First, register a user.
+    client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "asha@example.com",
+            "password": "secret123"
+        }
+    )
+
+    # Then, log in using the registered credentials.
+    response = client.post(
+        "/api/auth/login",
+        data={
+            "username": "asha@example.com",
+            "password": "secret123"
+        }
+    )
+
+    assert response.status_code == 200
+
+    body = response.json()
+
+    assert "access_token" in body
+    assert body["token_type"] == "bearer"
