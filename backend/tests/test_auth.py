@@ -149,3 +149,8 @@ def test_login_with_unknown_email_returns_401(client):
 
     assert response.status_code == 401
     assert response.json()["detail"] == "Invalid email or password"
+
+def test_protected_route_without_token_returns_401(client):
+    response = client.get("/api/auth/me")
+
+    assert response.status_code == 401
