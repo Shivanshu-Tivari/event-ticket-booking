@@ -1,4 +1,72 @@
 from app.models import User
+def test_register_returns_user_without_password(client):
+    r = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "asha@example.com",
+            "password": "secret123"
+        }
+    )
+
+    assert r.status_code == 201
+
+    body = r.json()
+
+    assert body["email"] == "asha@example.com"
+    assert "password" not in body
+    assert "password_hash" not in body
+
+
+def test_register_with_duplicate_email_returns_409(client):
+    user_data = {
+        "name": "Asha",
+        "email": "asha@example.com",
+        "password": "secret123"
+    }
+
+    # First registration should succeed
+    first_response = client.post(
+        "/api/auth/register",
+        json=user_data
+    )
+
+    assert first_response.status_code == 201
+
+    # Second registration with the same email should fail
+    second_response = client.post(
+        "/api/auth/register",
+        json=user_data
+    )
+
+    assert second_response.status_code == 409
+    assert second_response.json()["detail"] == "Email already registered"
+    
+    
+def test_register_with_invalid_email_returns_422(client):
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "invalid-email",
+            "password": "secret123"
+        }
+    )
+
+    assert response.status_code == 422
+
+
+def test_register_with_short_password_returns_422(client):
+    response = client.post(
+        "/api/auth/register",
+        json={
+            "name": "Asha",
+            "email": "asha@example.com",
+            "password": "123"
+        }
+    )
+
+    assert response.status_code == 422
 def test_password_is_stored_as_hash(client, test_db):
     client.post(
         "/api/auth/register",
