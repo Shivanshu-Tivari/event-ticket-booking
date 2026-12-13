@@ -98,14 +98,41 @@ GET /api/admin/dashboard
 
 Requires a valid administrator JWT bearer token.
 
+## Booking API
+
+Authenticated users can create bookings with:
+
+```http
+POST /api/bookings
+```
+
+Available booking endpoints:
+
+- `GET /api/bookings/me`
+- `POST /api/bookings/{booking_id}/cancel`
+
+Booking totals are stored in integer paise, and seat reservations use an atomic conditional update.
+
+## Event API
+
+- `POST /api/events` - admin only
+- `GET /api/events` - upcoming events sorted by date
+- `GET /api/events/search` - combined event filters
+- `PUT/PATCH /api/events/{event_id}` - admin only
+- `DELETE /api/events/{event_id}` - admin only
+- `POST /api/events/{event_id}/add-seats` - admin only
+
 ## Running Tests
 
 From the `backend` directory:
 
 ```powershell
 python -m pytest -v
+python -m pytest --cov=app --cov-report=term-missing
 ```
+
+The complete backend suite contains 62 passing tests. Coverage is 90%.
 
 ## Development Status
 
-Backend authentication and administrator initialization have been implemented and verified. Event management, booking functionality, and frontend development will be implemented as the project progresses.
+Day 2 event management and booking functionality are implemented. Frontend development remains pending.

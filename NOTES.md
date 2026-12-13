@@ -100,15 +100,11 @@
 
 \### Pending / Future Work
 
-\- Implement event management functionality.
+- Build the React frontend.
 
-\- Implement ticket booking and cancellation.
+- Add frontend integration for event browsing and booking workflows.
 
-\- Add booking concurrency protection.
-
-\- Build the React frontend.
-
-\- Complete API documentation, coverage reporting, and final deployment checks.
+- Add deployment configuration and production environment hardening.
 
 
 
@@ -117,4 +113,96 @@
 
 
 \*\*Day 1 completed successfully.\*\*
+
+
+
+\#\# Day 2: Event Management and Booking System
+
+
+
+\*\*Status: Completed\*\*
+
+
+
+### Event Management
+
+
+
+- Implemented admin event creation and role authorization.
+
+- Added future-date, non-negative price, and non-negative seat validation.
+
+- Added duplicate event-code protection for create and update.
+
+- Added upcoming event listing sorted by start date.
+
+- Added name, venue, category, date-range, and paise price-range search.
+
+- Added admin-only update, delete, and add-seats endpoints.
+
+
+
+### Booking Management
+
+
+
+- Implemented `POST /api/bookings` with confirmed status and integer paise totals.
+
+- Added strict ticket quantity, available-seat, past-event, and started-event validation.
+
+- Preserved booking prices independently of later event-price updates.
+
+- Implemented `POST /api/bookings/{booking_id}/cancel` with ownership and event-start checks.
+
+- Implemented `GET /api/bookings/me` with creation timestamps and user isolation.
+
+- Implemented an atomic conditional SQL seat update before creating booking records.
+
+
+
+### API Endpoints
+
+
+
+- `POST /api/events`
+
+- `GET /api/events`
+
+- `GET /api/events/search`
+
+- `PUT/PATCH /api/events/{event_id}`
+
+- `DELETE /api/events/{event_id}`
+
+- `POST /api/events/{event_id}/add-seats`
+
+- `POST /api/bookings`
+
+- `POST /api/bookings/{booking_id}/cancel`
+
+- `GET /api/bookings/me`
+
+
+
+### Testing and Coverage
+
+
+
+- Used pytest and FastAPI TestClient for TDD feature slices.
+
+- Added cancellation, user-booking isolation, and SQLite competing-reservation coverage.
+
+- Full backend result: **62 tests passed**.
+
+- Coverage result: **90%** across 469 statements.
+
+- Remaining coverage gaps are concentrated in database startup, startup/admin initialization, authentication helpers, and defensive schema/route branches.
+
+
+
+### SQLite Concurrency Limitations
+
+
+
+SQLite concurrency was tested with two threads reserving from the same temporary file database. The test proves the conditional UPDATE prevents overselling in this setup. It does not simulate a production database's MVCC behavior or network-level lock timing.
 
