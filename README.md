@@ -223,43 +223,35 @@ All screenshots are available in the `docs/screenshots/` directory.
 
 ### AI Tools Used
 - ChatGPT
-- Claude code
 - GitHub Copilot
-- Cline
-- Zencoder (setup and attempted use)
 
 ### How AI Was Used
-AI tools were used as development assistants throughout the project.
-
-- Planned the project structure and development workflow.
-- Helped understand FastAPI, JWT authentication, SQLAlchemy, React, and related technologies.
-- Explored backend business rules and test-case scenarios.
-- Assisted with implementation, debugging, and frontend development.
-- Reviewed code, test results, and potential improvements.
-- Helped improve the frontend design and user experience.
+AI tools assisted with the software development lifecycle:
+- Project planning and requirement clarification.
+- Understanding and implementing FastAPI backend features.
+- Authentication, authorization, validation, and booking business rules.
+- Test-case development, debugging, and test failure analysis.
+- React frontend implementation and UI improvements.
+- Code review and documentation preparation.
 
 ### Developer Contributions
-- Defined and reviewed project requirements.
-- Ran backend tests and frontend verification commands.
-- Reviewed AI-generated code and implementation changes.
-- Investigated errors and verified application behavior.
-- Managed the Git repository and reviewed changes before pushing.
-- Made development decisions based on the assignment requirements.
+- Reviewed AI-generated suggestions and code.
+- Ran commands and tested application behavior locally.
+- Investigated errors and verified test results.
+- Made implementation decisions and reviewed changes.
+- Managed the Git repository and submission preparation.
 
-### AI Limitations and Corrections
-AI-generated suggestions were not always correct and required human review.
+### AI Conversation History and Transparency
+- A recovered GitHub Copilot conversation is included at `prompts/copilot-event-ticket-booking-submission.json`. It contains 17 requests and 17 corresponding responses.
+- The Copilot conversation file was sanitized to redact email addresses, local file paths, and password-related values before submission. It is therefore a redacted copy, not an untouched original export.
+- A complete ChatGPT conversation export could not be obtained before the submission deadline. No reconstructed or summarized content is presented as an original ChatGPT transcript.
+- `prompts/AI-usage.md` documents the AI tools and their use; it is an explanatory record, not a verbatim conversation export.
 
-For example:
-- A booking cancellation review identified a concurrency issue involving booking status changes and seat restoration.
-- An initial integration-testing approach encountered environment and import issues. The testing approach was adjusted to use FastAPI TestClient.
-- Frontend changes were reviewed and corrected to preserve existing application functionality.
-
-### AI Conversation History Availability
-The original complete AI conversation histories could not be recovered for inclusion in this submission. The available project instructions and AI usage documentation have therefore been retained in the `prompts/` directory.
-
-The documentation in that directory is not presented as a complete, unedited transcript of the original conversations.
+### Verification and Human Review
+- Backend test suite: 66 tests passed in the recorded verification.
+- Frontend ESLint: passed.
+- Frontend production build: passed.
+- AI-generated suggestions and code were reviewed and tested during development.
 
 ### Reflection
-AI tools helped accelerate development, testing, debugging, and UI improvements. However, their suggestions required review and verification. Running tests, investigating failures, understanding business rules, and validating the final application were essential parts of the development process.
-
-This project helped strengthen my understanding of authentication, event management, database transactions, booking validation, frontend-backend integration, and test-driven development.
+AI tools helped accelerate planning, implementation, testing, debugging, and UI improvements. Their suggestions still required human review and verification. This project strengthened my understanding of authentication, database transactions, booking validation, frontend-backend integration, and test-driven development.

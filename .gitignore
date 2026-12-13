@@ -7,3 +7,5 @@ node_modules/
 frontend/dist/
 .coverage
 .pytest_cache/
+
+prompts/copilot-event-ticket-booking.json
