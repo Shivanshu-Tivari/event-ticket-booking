@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarDays, XCircle } from 'lucide-react'
+import { CalendarDays } from 'lucide-react'
 import { api, formatINR } from '../services/api'
 import { useToast } from '../context/ToastContext'
 import Modal from '../components/Modal'
@@ -38,7 +38,67 @@ export default function BookingsPage() {
   }
 
   if (loading) return <Loader label="Loading bookings" />
-  if (error) return <div className="mx-auto max-w-5xl px-4"><ErrorState message={error} retry={load} /></div>
+  if (error) return <div className="container section"><ErrorState message={error} retry={load} /></div>
 
-  return <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12"><div className="mb-7"><p className="text-xs font-bold uppercase text-amber-dark">Your reservations</p><h1 className="mt-1 font-display text-4xl font-bold">My bookings</h1></div>{bookings.length === 0 ? <EmptyState title="No bookings yet" text="When you reserve a ticket, it will appear here." action={<Link to="/" className="button-primary">Explore events</Link>} /> : <div className="space-y-3">{bookings.map((booking) => { const event = events.find((item) => item.id === booking.event_id); const eventStarted = event ? new Date(event.date).getTime() <= new Date().getTime() : false; const canCancel = booking.status !== 'CANCELLED' && Boolean(event) && !eventStarted; return <article key={booking.id} className="rounded-lg border border-ink/10 bg-white p-4 sm:flex sm:items-center sm:justify-between sm:p-5"><div className="flex gap-3"><span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-warm text-emerald"><CalendarDays className="h-5 w-5" /></span><div><p className="text-xs font-bold uppercase text-ink/40">Booking #{booking.id}</p><h2 className="mt-1 font-display text-xl font-bold">{event?.name || `Event ${booking.event_id}`}</h2><p className="mt-1 text-sm text-ink/60">{booking.tickets} ticket{booking.tickets === 1 ? '' : 's'} · {formatINR(booking.total_price)}</p><p className="mt-1 text-xs text-ink/40">Booked {formatBookingDate(booking.created_at)}</p></div></div><div className="mt-4 flex items-center justify-between sm:mt-0 sm:gap-4"><span className={`rounded-full px-2.5 py-1 text-xs font-bold ${booking.status === 'CANCELLED' ? 'bg-red-100 text-red-700' : 'bg-emerald/10 text-emerald'}`}>{booking.status}</span>{canCancel && <button onClick={() => setSelected(booking)} className="button-secondary"><XCircle className="h-4 w-4" />Cancel</button>}</div></article> })}</div>}<Modal open={Boolean(selected)} onClose={() => setSelected(null)} title="Cancel booking"><p className="text-sm text-ink/70">This will cancel the reservation and return the tickets to inventory.</p><div className="mt-5 flex justify-end gap-2"><button onClick={() => setSelected(null)} className="button-secondary">Keep booking</button><button onClick={cancel} disabled={cancelling} className="button-danger">{cancelling ? 'Cancelling...' : 'Cancel booking'}</button></div></Modal></div>
+  const statusConfig = {
+    CONFIRMED: { label: 'Confirmed', bg: 'bg-success/10', text: 'text-success', border: 'border-success/20' },
+    CANCELLED: { label: 'Cancelled', bg: 'bg-danger/10', text: 'text-danger', border: 'border-danger/20' },
+  }
+
+  return (
+    <div className="section">
+      <div className="container">
+        <div className="mb-10">
+          <p className="text-xs font-bold uppercase tracking-wider text-accent">Your reservations</p>
+          <h1 className="mt-2 font-display text-4xl font-bold text-text">My bookings</h1>
+          <p className="mt-3 text-text-muted">All your upcoming and past reservations in one place.</p>
+        </div>
+
+        {bookings.length === 0 ? (
+          <div className="flex justify-center"><EmptyState title="No bookings yet" text="When you reserve a ticket, it will appear here." action={<Link to="/events" className="button-primary">Explore events</Link>} /></div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {bookings.map((booking) => {
+              const event = events.find((item) => item.id === booking.event_id)
+              const eventStarted = event ? new Date(event.date).getTime() <= new Date().getTime() : false
+              const canCancel = booking.status !== 'CANCELLED' && Boolean(event) && !eventStarted
+              const cfg = statusConfig[booking.status] || statusConfig.CONFIRMED
+              return (
+                <article key={booking.id} className="card">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent"><CalendarDays className="h-6 w-6" /></div>
+                      <div>
+                        <p className="text-xs font-bold uppercase tracking-wider text-text-dim">Booking #{booking.id}</p>
+                        <h2 className="mt-1 font-display text-lg font-bold text-text">{event?.name || `Event ${booking.event_id}`}</h2>
+                        <p className="mt-1 text-sm text-text-muted">{booking.tickets} ticket{booking.tickets === 1 ? '' : 's'} · {formatINR(booking.total_price)}</p>
+                        <p className="mt-1 text-xs text-text-dim">Booked {formatBookingDate(booking.created_at)}</p>
+                      </div>
+                    </div>
+                    <span className={`rounded-lg px-3 py-1 text-xs font-bold border ${cfg.bg} ${cfg.text} ${cfg.border}`}>{cfg.label}</span>
+                  </div>
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-4">
+                    <p className="text-xs text-text-dim">{event?.venue || 'Venue TBD'}</p>
+                    {canCancel && (
+                      <button onClick={() => setSelected(booking)} className="text-sm font-bold text-accent hover:text-accent-hover transition underline decoration-accent/40 hover:decoration-accent">Cancel booking</button>
+                    )}
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+
+        <Modal open={Boolean(selected)} onClose={() => setSelected(null)} title="Cancel booking" size="max-w-md">
+          <form className="space-y-4">
+            <p className="text-sm text-text-muted">This will cancel the reservation and return the tickets to inventory.</p>
+            <div className="flex justify-end gap-2">
+              <button onClick={() => setSelected(null)} className="button-secondary">Keep booking</button>
+              <button onClick={cancel} disabled={cancelling} className="button-danger">{cancelling ? 'Cancelling...' : 'Cancel booking'}</button>
+            </div>
+          </form>
+        </Modal>
+      </div>
+    </div>
+  )
 }

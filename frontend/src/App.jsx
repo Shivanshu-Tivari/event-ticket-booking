@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { AdminRoute, ProtectedRoute } from './components/RouteGuards'
+import HomePage from './pages/HomePage'
 import DiscoverPage from './pages/DiscoverPage'
 import EventDetailPage from './pages/EventDetailPage'
 import LoginPage from './pages/LoginPage'
@@ -12,7 +13,8 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<DiscoverPage />} />
+        <Route index element={<HomePage />} />
+        <Route path="events" element={<DiscoverPage />} />
         <Route path="events/:eventId" element={<EventDetailPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="register" element={<RegisterPage />} />

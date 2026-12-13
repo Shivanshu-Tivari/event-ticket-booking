@@ -203,54 +203,63 @@ The Git history records the development and testing progression.
 
 ## Screenshots
 
-Application screenshots are available in `docs/screenshots/`.
+The following screenshots demonstrate the application's landing page, authentication, event discovery, booking workflow, user dashboard, administrator dashboard, and theme support.
 
-| Screenshot | File |
-|---|---|
-| Login | `01-login.png` |
-| Login view | `02-login.png` |
-| Event discovery | `03-events.png` |
-| Booking page | `04-booking.png` |
-| My Bookings | `05-My_Booking.png` |
-| Admin Dashboard | `06-Admin_Side.png` |
+| No. | Screenshot | File |
+|---|---|---|
+| 1 | Landing Page | `01-Landing_Page.png` |
+| 2 | Administrator Side | `02-Administrator_side.png` |
+| 3 | User Side | `03-User_side.png` |
+| 4 | Registration | `04-Registration.png` |
+| 5 | Login | `05-Login.png` |
+| 6 | Event Discovery | `06-Discover.png` |
+| 7 | Booking | `07-Booking.png` |
+| 8 | My Bookings | `08-MyBooking.png` |
+| 9 | Admin Dashboard | `09-Admin.png` |
+| 10 | Dark Theme / Category View | `10-Category_Dark -theme.png` |
+
+All screenshots are available in the `docs/screenshots/` directory.
 ## My AI Usage
 
-### Tools Used
+### AI Tools Used
 - ChatGPT
+- Claude code
 - GitHub Copilot
+- Cline
+- Zencoder (setup and attempted use)
 
-### How I Used AI
+### How AI Was Used
+AI tools were used as development assistants throughout the project.
+
 - Planned the project structure and development workflow.
-- Understood FastAPI, JWT authentication, SQLAlchemy, and React concepts.
-- Explored test cases and business-rule validation.
-- Used AI-assisted coding and debugging during backend and frontend development.
-- Reviewed test results and investigated implementation issues.
+- Helped understand FastAPI, JWT authentication, SQLAlchemy, React, and related technologies.
+- Explored backend business rules and test-case scenarios.
+- Assisted with implementation, debugging, and frontend development.
+- Reviewed code, test results, and potential improvements.
+- Helped improve the frontend design and user experience.
 
-### What I Did Myself
-- Defined the project requirements and reviewed the proposed implementation.
-- Ran project commands and verified test outputs.
-- Reviewed code changes and implementation decisions.
-- Managed Git commits and pushed the project to GitHub after reviewing the changes.
-- Used explanations and test results to understand the application's behavior.
+### Developer Contributions
+- Defined and reviewed project requirements.
+- Ran backend tests and frontend verification commands.
+- Reviewed AI-generated code and implementation changes.
+- Investigated errors and verified application behavior.
+- Managed the Git repository and reviewed changes before pushing.
+- Made development decisions based on the assignment requirements.
 
-### Where AI Was Wrong or Needed Correction
-During booking cancellation development, a review identified a concurrency issue involving booking status changes and seat restoration. The implementation was corrected to use a conditional status update so seats are restored only when the cancellation succeeds.
+### AI Limitations and Corrections
+AI-generated suggestions were not always correct and required human review.
 
-During integration testing, an initial live-test approach also encountered environment and import issues. The testing approach was changed to use the existing FastAPI TestClient instead of adding an unnecessary dependency.
+For example:
+- A booking cancellation review identified a concurrency issue involving booking status changes and seat restoration.
+- An initial integration-testing approach encountered environment and import issues. The testing approach was adjusted to use FastAPI TestClient.
+- Frontend changes were reviewed and corrected to preserve existing application functionality.
+
+### AI Conversation History Availability
+The original complete AI conversation histories could not be recovered for inclusion in this submission. The available project instructions and AI usage documentation have therefore been retained in the `prompts/` directory.
+
+The documentation in that directory is not presented as a complete, unedited transcript of the original conversations.
 
 ### Reflection
-AI tools helped accelerate development, testing, and debugging. However, their output required review and verification. Running tests, examining failures, and understanding the business rules were important parts of building the application. I learned how authentication, event management, database transactions, booking validation, and frontend-backend integration work together.
+AI tools helped accelerate development, testing, debugging, and UI improvements. However, their suggestions required review and verification. Running tests, investigating failures, understanding business rules, and validating the final application were essential parts of the development process.
 
-The original AI-assisted conversations and relevant prompts should be preserved in the `prompts/` directory.
-
-## Future Improvements
-- Payment gateway integration.
-- Email booking confirmations.
-- Refresh-token support.
-- Pagination for events and bookings.
-- Deployment to a cloud platform.
-- Additional frontend automated tests.
-
-## Repository
-
-GitHub: https://github.com/Shivanshu-Tivari/event-ticket-booking
+This project helped strengthen my understanding of authentication, event management, database transactions, booking validation, frontend-backend integration, and test-driven development.

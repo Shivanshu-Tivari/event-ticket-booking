@@ -19,8 +19,8 @@ export function ToastProvider({ children }) {
       {children}
       <div className="fixed right-4 top-4 z-[80] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-2" aria-live="polite">
         {toasts.map((item) => (
-          <div key={item.id} className={`flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg ${item.type === 'error' ? 'border-red-200 bg-red-50 text-red-900' : 'border-emerald-200 bg-white text-ink'}`} role="status">
-            {item.type === 'error' ? <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-red-600" /> : <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald" />}
+          <div key={item.id} className={`flex items-start gap-3 rounded-lg border px-4 py-3 shadow-lg ${item.type === 'error' ? 'border-danger/30 bg-surface text-danger' : 'border-success/30 bg-surface text-text'}`} role="status">
+            {item.type === 'error' ? <CircleAlert className="mt-0.5 h-5 w-5 shrink-0 text-danger" /> : <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />}
             <p className="flex-1 text-sm font-semibold">{item.message}</p>
             <button className="rounded p-1 hover:bg-black/5" onClick={() => dismiss(item.id)} aria-label="Dismiss notification"><X className="h-4 w-4" /></button>
           </div>
