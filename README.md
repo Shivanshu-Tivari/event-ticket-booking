@@ -19,7 +19,11 @@ This project provides a platform where users can register, log in, browse events
 - Pytest
 
 ### Frontend
-- To be implemented
+- React 19
+- Vite 6
+- Tailwind CSS 4
+- React Router 7
+- Lucide React
 
 ## Backend Setup
 
@@ -131,8 +135,44 @@ python -m pytest -v
 python -m pytest --cov=app --cov-report=term-missing
 ```
 
-The complete backend suite contains 62 passing tests. Coverage is 90%.
+The complete backend suite contains 64 passing tests. Coverage is 90%.
+
+## Frontend Setup
+
+From the project root:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend URL: http://127.0.0.1:5173
+
+Create an optional environment file:
+
+```env
+VITE_API_BASE_URL=/api
+```
+
+The Vite development server proxies `/api` to `http://127.0.0.1:8000`. Production deployments should set `VITE_API_BASE_URL` to the reachable FastAPI API base and configure CORS if requests are cross-origin.
+
+## Project Architecture
+
+- `backend/`: FastAPI application, SQLAlchemy models, JWT authentication, services, and pytest suite
+- `frontend/`: React application with centralized API service, authentication context, route guards, pages, and reusable UI components
+- `frontend/src/services/api.js`: centralized backend API integration
+- `frontend/src/context/AuthContext.jsx`: JWT restoration and shared user/admin state
+- `frontend/src/pages/`: discovery, event details, authentication, bookings, and admin views
+
+## Frontend Verification
+
+```powershell
+cd frontend
+npm run lint
+npm run build
+```
 
 ## Development Status
 
-Day 2 event management and booking functionality are implemented. Frontend development remains pending.
+Day 2 event management and booking functionality are complete. The React frontend provides event discovery, authentication, protected bookings, My Bookings, and the admin event manager.

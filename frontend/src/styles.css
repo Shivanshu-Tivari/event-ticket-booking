@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+@theme {
+  --color-warm-white: #faf8f2;
+  --color-warm: #f1ede3;
+  --color-ink: #17231f;
+  --color-emerald: #16704d;
+  --color-emerald-dark: #10583d;
+  --color-amber: #c58b2a;
+  --color-amber-dark: #8a5b12;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; min-width: 320px; background: var(--color-warm-white); font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+  button, input, select { font: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 3px solid rgba(22,112,77,.28); outline-offset: 2px; }
+}
+
+@layer components {
+  .button-primary { @apply inline-flex min-h-10 items-center gap-2 rounded-md bg-emerald px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-dark disabled:pointer-events-none disabled:opacity-50; }
+  .button-secondary { @apply inline-flex min-h-10 items-center gap-2 rounded-md border border-ink/15 bg-white px-4 py-2.5 text-sm font-bold text-ink transition hover:border-ink/30 hover:bg-warm disabled:pointer-events-none disabled:opacity-50; }
+  .button-danger { @apply inline-flex min-h-10 items-center gap-2 rounded-md border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-700 transition hover:bg-red-100 disabled:pointer-events-none disabled:opacity-50; }
+  .icon-button { @apply grid h-10 w-10 shrink-0 place-items-center rounded-md border border-transparent text-ink transition hover:border-ink/10 hover:bg-warm; }
+  .field { @apply min-h-11 w-full rounded-md border border-ink/20 bg-white px-3 py-2 text-sm text-ink placeholder:text-ink/35 focus:border-emerald focus:outline-none focus:ring-2 focus:ring-emerald/10; }
+  .label { @apply mb-1.5 block text-sm font-bold text-ink; }
+}

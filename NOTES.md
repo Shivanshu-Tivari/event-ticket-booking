@@ -192,9 +192,9 @@
 
 - Added cancellation, user-booking isolation, and SQLite competing-reservation coverage.
 
-- Full backend result: **62 tests passed**.
+- Full backend result: **64 tests passed**.
 
-- Coverage result: **90%** across 469 statements.
+- Coverage result: **90%** across 479 statements.
 
 - Remaining coverage gaps are concentrated in database startup, startup/admin initialization, authentication helpers, and defensive schema/route branches.
 
@@ -205,4 +205,32 @@
 
 
 SQLite concurrency was tested with two threads reserving from the same temporary file database. The test proves the conditional UPDATE prevents overselling in this setup. It does not simulate a production database's MVCC behavior or network-level lock timing.
+
+
+
+## Day 3: React Frontend
+
+
+
+**Status: Completed**
+
+
+
+- Added a React 19 + Vite 6 frontend with Tailwind CSS 4 and React Router 7.
+
+- Added centralized JWT API integration and Vite proxy configuration.
+
+- Added login, registration, session restoration, logout, protected routes, and admin routes.
+
+- Added event discovery, search/filter controls, event details, ticket selection, and booking confirmation.
+
+- Added My Bookings, booking status display, booking date display, and cancellation confirmation.
+
+- Added an admin event manager for create, edit, delete, and add-seats workflows.
+
+- Added responsive desktop/mobile layouts and loading, empty, error, and toast states.
+
+- Frontend verification: production build passed and ESLint passed with zero warnings.
+
+- Browser verification covered public discovery, mobile registration layout, invalid login feedback, protected-route redirect, live registration/login, empty My Bookings, and logout.
 
